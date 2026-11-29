@@ -61,6 +61,7 @@ struct ContentView: View {
                     }
                 }
             }
+            // ToolbarSpacer gibt es erst ab macOS 26; unter macOS 15 stehen die Gruppen direkt nebeneinander.
             .toolbar {
                 ToolbarItemGroup() {
                     Picker("View", selection: $viewMode) {
@@ -75,7 +76,7 @@ struct ContentView: View {
                     .help("Editor, editor and preview side by side, or preview")
                 }
                 
-                ToolbarSpacer(.flexible)
+                if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
 
                 ToolbarItemGroup() {
                     Button("Undo", systemImage: "arrow.uturn.backward") {
@@ -88,7 +89,7 @@ struct ContentView: View {
                     .help("Redo last action")
                 }
                 
-                ToolbarSpacer(.flexible)
+                if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
                 
                 ToolbarItemGroup() {
                     Button("italic", systemImage: "italic") {
@@ -149,7 +150,7 @@ struct ContentView: View {
                     } .help("Insert Markdown table")
                 }
                 
-                ToolbarSpacer(.flexible)
+                if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
 
                 ToolbarItemGroup() {
                     
@@ -179,7 +180,7 @@ struct ContentView: View {
                     .frame(width: 60)
                 }
                 
-                ToolbarSpacer(.flexible)
+                if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
 
                 ToolbarItemGroup() {
                     Picker("Theme", selection: $selectedTheme) {

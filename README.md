@@ -14,7 +14,7 @@ MarkdownEditor is a simple and user-friendly macOS app for editing (and previewi
 ## Installation
 
 ### Prebuilt DMG
-A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/MarkdownEditor/releases/latest) page as `MarkdownEditor.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
+A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/MarkdownEditor/releases/latest) page as `MarkdownEditor.dmg` (ad-hoc signed, Universal: Apple Silicon and Intel). Since it isn't notarized by Apple, macOS blocks it on first launch. Remove the quarantine flag before opening:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/MarkdownEditor.app
@@ -29,7 +29,7 @@ xattr -dr com.apple.quarantine /Applications/MarkdownEditor.app
 3. Build and run the app on your Mac.
 
 ## Requirements
-- macOS 26.0 or later
+- macOS 15.0 or later (the toolbar uses the macOS 26 design where available)
 - Xcode 26 or later
 
 ## Folder Structure
