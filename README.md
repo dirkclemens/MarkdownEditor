@@ -40,7 +40,8 @@ Swift package [MarkdownEditorKit](https://github.com/dirkclemens/MarkdownEditorK
 which is shared with [xNotes](https://github.com/dirkclemens/xNotes).
 
 ## License
-MIT License
+
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see [LICENSE](LICENSE) for details. Free for noncommercial use; commercial use requires a separate license from the author.
 
 ---
 
