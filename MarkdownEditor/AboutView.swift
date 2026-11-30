@@ -65,7 +65,7 @@ struct AboutView: View {
 
             VStack(spacing: 2) {
                 if let copyright { Text(copyright) }
-                Text("Released under the MIT License.")
+                Text("Released under the PolyForm Noncommercial License 1.0.0.")
             }
             .font(.caption)
             .foregroundStyle(.tertiary)
