@@ -25,7 +25,7 @@ struct FindCommands: Commands {
         }
     }
 
-    private func item(_ title: String, _ action: NSTextFinder.Action,
+    private func item(_ title: LocalizedStringKey, _ action: NSTextFinder.Action,
                       _ key: KeyEquivalent, _ modifiers: EventModifiers) -> some View {
         Button(title) { findController?.perform(action) }
             .keyboardShortcut(key, modifiers: modifiers)

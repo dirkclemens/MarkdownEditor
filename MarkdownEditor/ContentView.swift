@@ -185,7 +185,7 @@ struct ContentView: View {
                 ToolbarItemGroup() {
                     Picker("Theme", selection: $selectedTheme) {
                         ForEach(MarkdownEditorTheme.builtInThemes.keys.sorted(), id: \.self) { name in
-                            Text(name).tag(name)
+                            Text(LocalizedStringKey(name)).tag(name)
                         }
                     }
                     .help("Select editor theme")
@@ -273,9 +273,9 @@ enum ViewMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .editor: "Editor"
-        case .split: "Editor and Preview"
-        case .preview: "Preview"
+        case .editor: String(localized: "Editor")
+        case .split: String(localized: "Editor and Preview")
+        case .preview: String(localized: "Preview")
         }
     }
 
@@ -289,9 +289,9 @@ enum ViewMode: String, CaseIterable, Identifiable {
 
     var help: String {
         switch self {
-        case .editor: "Show editor only"
-        case .split: "Show editor and preview side by side"
-        case .preview: "Show Markdown preview only"
+        case .editor: String(localized: "Show editor only")
+        case .split: String(localized: "Show editor and preview side by side")
+        case .preview: String(localized: "Show Markdown preview only")
         }
     }
 }

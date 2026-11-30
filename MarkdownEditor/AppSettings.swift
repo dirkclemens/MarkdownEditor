@@ -69,7 +69,7 @@ enum StartViewMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .lastUsed: "Last Used View"
+        case .lastUsed: String(localized: "Last Used View")
         case .editor: ViewMode.editor.title
         case .split: ViewMode.split.title
         case .preview: ViewMode.preview.title

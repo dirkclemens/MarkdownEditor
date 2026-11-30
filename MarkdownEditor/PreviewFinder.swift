@@ -288,6 +288,6 @@ struct PreviewFindBar: View {
     }
 
     private var status: String {
-        finder.matchCount == 0 ? "Not found" : "\(finder.currentIndex + 1) of \(finder.matchCount)"
+        finder.matchCount == 0 ? String(localized: "Not found") : String(localized: "\(finder.currentIndex + 1) of \(finder.matchCount)", comment: "Search match position, e.g. 3 of 7")
     }
 }

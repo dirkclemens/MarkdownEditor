@@ -73,7 +73,7 @@ private struct EditorSettingsView: View {
             Section("Appearance") {
                 Picker("Theme", selection: $theme) {
                     ForEach(MarkdownEditorTheme.builtInThemes.keys.sorted(), id: \.self) { name in
-                        Text(name).tag(name)
+                        Text(LocalizedStringKey(name)).tag(name)
                     }
                 }
                 Picker("Font size", selection: $fontSize) {
