@@ -12,6 +12,7 @@ struct MarkdownEditorApp: App {
     init() {
         SettingsKey.migrateSandboxPreferences()
         SettingsKey.registerDefaults()
+        UpdateChecker.checkForUpdate()
     }
 
     var body: some Scene {
