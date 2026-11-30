@@ -5,6 +5,7 @@
 //  Created by Dirk Clemens on 20.10.25.
 //
 
+import AboutKit
 import SwiftUI
 
 @main
@@ -22,21 +23,11 @@ struct MarkdownEditorApp: App {
         .commands {
             // Bearbeiten › Suchen: Suchen, Suchen und Ersetzen, Weitersuchen, Auswahl suchen
             FindCommands()
-            AboutCommands()
+            AboutCommands(configuration: .app)
         }
 
         Settings {
             SettingsView()
         }
-
-        Window("About Markdown Editor", id: AboutView.windowID) {
-            AboutView()
-        }
-        .windowStyle(.hiddenTitleBar)
-        .windowResizability(.contentSize)
-        .defaultPosition(.center)
-        .restorationBehavior(.disabled)
-        .defaultLaunchBehavior(.suppressed)
-        .commandsRemoved()
     }
 }
