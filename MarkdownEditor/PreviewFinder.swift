@@ -126,7 +126,7 @@ final class PreviewFinder {
     /// Suchfunktionen; der Zustand bleibt zwischen den Aufrufen in `window.__mdFind` erhalten.
     private static let script = #"""
     const F = (window.__mdFind ??= { ranges: [], index: -1 });
-    const BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, td, th, dt, dd, caption';
+    const BLOCKS = 'p, li, h1, h2, h3, h4, h5, h6, pre, blockquote, td, th, dt, dd, caption, text, foreignObject';
 
     function clear() {
       CSS.highlights.delete('md-find');
@@ -151,6 +151,8 @@ final class PreviewFinder {
       const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
+        // Diagramme enthalten ihr eigenes CSS.
+        if (node.parentElement?.closest('style')) continue;
         const block = node.parentElement?.closest(BLOCKS) ?? null;
         if (nodes.length && block !== lastBlock) text += '\u0000';
         lastBlock = block;

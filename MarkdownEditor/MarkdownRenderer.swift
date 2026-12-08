@@ -4,6 +4,7 @@
 //
 //  Vorschau: wandelt Markdown mit MarkdownHTMLConverter in HTML um und zeigt es
 //  in einer WKWebView an. Farben und Schriftgröße kommen aus dem Editor-Theme.
+//  Mermaid-Codeblöcke werden als Diagramme gezeichnet (Mermaid/).
 //
 
 import AppKit
@@ -64,6 +65,8 @@ struct MarkdownRenderer: NSViewRepresentable {
         private var html = ""
         /// Seite ist geladen; Änderungen werden per JavaScript eingesetzt (Scrollposition bleibt).
         private var isLoaded = false
+        /// Mermaid ist in die Seite geladen (erst beim ersten Diagramm, die Bibliothek ist groß).
+        private var hasDiagramScript = false
         /// Ausstehende Aktualisierung des Inhalts. Beim Tippen (Editor und Vorschau
         /// nebeneinander) werden schnelle Änderungen zu einer Umwandlung zusammengefasst.
         private var contentUpdate: Task<Void, Never>?
@@ -97,8 +100,12 @@ struct MarkdownRenderer: NSViewRepresentable {
                     guard let self, !Task.isCancelled else { return }
                     self.contentUpdate = nil
                     self.convert()
-                    self.run("document.getElementById('content').innerHTML = html;", arguments: ["html": self.html])
+                    self.run("""
+                        if (window.__mdDiagrams) window.__mdDiagrams.setContent(html);
+                        else document.getElementById('content').innerHTML = html;
+                        """, arguments: ["html": self.html])
                     self.finder?.contentDidChange()
+                    self.renderDiagrams()
                 }
             }
         }
@@ -119,7 +126,35 @@ struct MarkdownRenderer: NSViewRepresentable {
         func refreshStyle() {
             guard isLoaded else { return }
             run("document.getElementById('theme').textContent = css;", arguments: ["css": css()])
+            // Diagramme tragen ihre Farben selbst und werden neu gezeichnet.
+            renderDiagrams()
         }
+
+        private func renderDiagrams() {
+            guard let webView, html.contains("language-mermaid") || hasDiagramScript else { return }
+            if !hasDiagramScript {
+                guard let script = Self.diagramScript else { return }
+                hasDiagramScript = true
+                webView.evaluateJavaScript(script, in: nil, in: .defaultClient)
+            }
+            webView.callAsyncJavaScript("await window.__mdDiagrams.render();", arguments: [:],
+                                        in: nil, in: .defaultClient) { [weak self] result in
+                if case .success = result {
+                    self?.finder?.contentDidChange()
+                }
+            }
+        }
+
+        /// Mermaid und die Anbindung an die Vorschau aus dem App-Bundle.
+        private static let diagramScript: String? = {
+            let sources = ["mermaid.min", "mermaid-preview"].compactMap { name in
+                Bundle.main.url(forResource: name, withExtension: "js")
+                    .flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+            }
+            guard sources.count == 2 else { return nil }
+            // Das Ergebnis des letzten Ausdrucks muss sich an Swift übergeben lassen.
+            return sources.joined(separator: "\n;\n") + "\nnull;"
+        }()
 
         private func run(_ script: String, arguments: [String: Any]) {
             webView?.callAsyncJavaScript(script, arguments: arguments, in: nil, in: .defaultClient) { [weak self] result in
@@ -132,6 +167,7 @@ struct MarkdownRenderer: NSViewRepresentable {
         private func loadPage() {
             guard let webView else { return }
             isLoaded = false
+            hasDiagramScript = false
             let page = """
             <!DOCTYPE html>
             <html>
@@ -284,6 +320,14 @@ struct MarkdownRenderer: NSViewRepresentable {
 
         img { max-width: 100%; }
         img:not([src^="data:"]) { color: var(--image); }
+
+        .mermaid-diagram { margin: 0 0 1em; text-align: center; overflow-x: auto; }
+        .mermaid-diagram svg { max-width: 100%; height: auto; }
+        .mermaid-diagram svg.stale { opacity: .4; }
+        .mermaid-diagram pre { text-align: left; margin: 0; }
+        /* Beschriftungen misst Mermaid außerhalb des Diagramms; ohne Absatzabstände der Vorschau. */
+        .mermaid-diagram p, [id^="dmd-mermaid-"] p { margin: 0; line-height: 1.5; }
+        .mermaid-error { text-align: left; white-space: pre-wrap; font: .75em/1.4 ui-monospace, Menlo, monospace; color: var(--text); opacity: .75; margin-top: .5em; }
 
         dt { font-weight: 600; margin-top: .5em; }
         dd { margin: 0 0 .5em 1.5em; }

@@ -8,6 +8,7 @@ MarkdownEditor is a simple and user-friendly macOS app for editing (and previewi
 - Edit (and preview) Markdown files in real time
 - Insert and manage images; local images next to the document show up in the preview (`![](image.png)` or `<img src="image.png">`)
 - Table editing support
+- Mermaid diagrams in the preview (fenced `mermaid` code blocks), rendered offline
 - Find and replace (⌘F, ⌥⌘F)
 - Reloads files that other applications have changed (can be turned off in Settings); asks first if you have unsaved changes
 - Clean and intuitive interface
@@ -41,6 +42,8 @@ Swift package [MarkdownEditorKit](https://github.com/dirkclemens/MarkdownEditorK
 which is shared with [xNotes](https://github.com/dirkclemens/xNotes).
 
 ## License
+
+The preview bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT License, see `MarkdownEditor/Mermaid/mermaid-LICENSE.txt`).
 
 This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see [LICENSE](LICENSE) for details. Free for noncommercial use; commercial use requires a separate license from the author.
 
