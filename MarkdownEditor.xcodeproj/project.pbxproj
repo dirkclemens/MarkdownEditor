@@ -10,6 +10,7 @@
 		431A51C92EA69631002EC43E /* Markdown.icon in Resources */ = {isa = PBXBuildFile; fileRef = 431A51C82EA69631002EC43E /* Markdown.icon */; };
 		04C20CF93228275321BE26D8 /* MarkdownEditorKit in Frameworks */ = {isa = PBXBuildFile; productRef = 4A90420F8CB7AD757BC03EB1 /* MarkdownEditorKit */; };
 		A10058DF64B4CB7EEA2424CD /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = C8D82C58928FA7981589208F /* AboutKit */; };
+		7E1A0C4D2B9F4E0100AA0001 /* UpdateKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -45,6 +46,7 @@
 			files = (
 				04C20CF93228275321BE26D8 /* MarkdownEditorKit in Frameworks */,
 				A10058DF64B4CB7EEA2424CD /* AboutKit in Frameworks */,
+				7E1A0C4D2B9F4E0100AA0001 /* UpdateKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -91,6 +93,7 @@
 			packageProductDependencies = (
 				4A90420F8CB7AD757BC03EB1 /* MarkdownEditorKit */,
 				C8D82C58928FA7981589208F /* AboutKit */,
+				7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */,
 			);
 			productName = MarkdownEditor;
 			productReference = 43C8D0E62EA694BD006C5AC5 /* MarkdownEditor.app */;
@@ -124,6 +127,7 @@
 			packageReferences = (
 				33D419CB865D5D9E6F87D4F4 /* XCRemoteSwiftPackageReference "MarkdownEditorKit" */,
 				D271504E38ED534A21CF89D5 /* XCRemoteSwiftPackageReference "AboutKit" */,
+				7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 43C8D0E72EA694BD006C5AC5 /* Products */;
@@ -400,6 +404,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../UpdateKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		33D419CB865D5D9E6F87D4F4 /* XCRemoteSwiftPackageReference "MarkdownEditorKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -429,6 +440,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D271504E38ED534A21CF89D5 /* XCRemoteSwiftPackageReference "AboutKit" */;
 			productName = AboutKit;
+		};
+		7E1A0C4D2B9F4E0100AA0002 /* UpdateKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = UpdateKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

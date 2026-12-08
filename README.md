@@ -10,6 +10,7 @@ MarkdownEditor is a simple and user-friendly macOS app for editing (and previewi
 - Table editing support
 - Mermaid diagrams in the preview (fenced `mermaid` code blocks), rendered offline
 - Find and replace (⌘F, ⌥⌘F)
+- Updates itself: a new release is downloaded, checked and installed on restart (also via “Check for Updates…”)
 - Reloads files that other applications have changed (can be turned off in Settings); asks first if you have unsaved changes
 - Clean and intuitive interface
 

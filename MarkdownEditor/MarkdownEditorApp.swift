@@ -7,13 +7,14 @@
 
 import AboutKit
 import SwiftUI
+import UpdateKit
 
 @main
 struct MarkdownEditorApp: App {
     init() {
         SettingsKey.migrateSandboxPreferences()
         SettingsKey.registerDefaults()
-        UpdateChecker.checkForUpdate()
+        Updater.shared.start(.app)
     }
 
     var body: some Scene {
@@ -24,6 +25,7 @@ struct MarkdownEditorApp: App {
             // Bearbeiten › Suchen: Suchen, Suchen und Ersetzen, Weitersuchen, Auswahl suchen
             FindCommands()
             AboutCommands(configuration: .app)
+            UpdateCommands()
         }
 
         Settings {
