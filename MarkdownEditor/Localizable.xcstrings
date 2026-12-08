@@ -84,6 +84,16 @@
         }
       }
     },
+    "All libraries in Mermaid" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Bibliotheken in Mermaid"
+          }
+        }
+      }
+    },
     "Appearance" : {
       "localizations" : {
         "de" : {
@@ -503,6 +513,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zuletzt benutzte Ansicht"
+          }
+        }
+      }
+    },
+    "License texts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lizenztexte"
           }
         }
       }

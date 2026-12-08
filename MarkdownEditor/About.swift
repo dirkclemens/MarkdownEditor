@@ -16,7 +16,12 @@ extension AboutConfiguration {
             AboutCredit(name: "Mermaid", version: "12.4.1", license: "MIT License",
                         url: URL(string: "https://github.com/mermaid-js/mermaid")),
             AboutCredit(name: "DOMPurify", version: "3.4.17", license: "Apache License 2.0 / Mozilla Public License 2.0",
-                        url: URL(string: "https://github.com/cure53/DOMPurify"))
+                        url: URL(string: "https://github.com/cure53/DOMPurify")),
+            AboutCredit(name: "elkjs", version: "0.12.0", license: "Eclipse Public License 2.0",
+                        url: URL(string: "https://github.com/kieler/elkjs")),
+            // Alle in mermaid.min.js enthaltenen Bibliotheken mit ihren Lizenztexten.
+            AboutCredit(name: String(localized: "All libraries in Mermaid"), license: String(localized: "License texts"),
+                        url: Bundle.main.url(forResource: "mermaid-THIRD-PARTY-NOTICES", withExtension: "txt"))
         ],
         license: "PolyForm Noncommercial 1.0.0",
         publisher: "adcore.de",

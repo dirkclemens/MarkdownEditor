@@ -43,7 +43,7 @@ which is shared with [xNotes](https://github.com/dirkclemens/xNotes).
 
 ## License
 
-The preview bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT License, see `MarkdownEditor/Mermaid/mermaid-LICENSE.txt`).
+The preview bundles [Mermaid](https://github.com/mermaid-js/mermaid) (MIT License, see `MarkdownEditor/Mermaid/mermaid-LICENSE.txt`). The libraries contained in it keep their own licenses, see [mermaid-THIRD-PARTY-NOTICES.txt](MarkdownEditor/Mermaid/mermaid-THIRD-PARTY-NOTICES.txt).
 
 This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see [LICENSE](LICENSE) for details. Free for noncommercial use; commercial use requires a separate license from the author.
 
