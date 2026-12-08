@@ -10,6 +10,14 @@ extension AboutConfiguration {
             .website(URL(string: "https://www.adcore.de/public/MarkdownEditor/landing.html")!),
             .feedback(URL(string: "https://github.com/dirkclemens/MarkdownEditor/issues")!)
         ],
+        // Mermaid zeichnet die Diagramme der Vorschau; DOMPurify steckt in mermaid.min.js.
+        // Versionen beim Aktualisieren von Mermaid/mermaid.min.js mitziehen.
+        credits: [
+            AboutCredit(name: "Mermaid", version: "12.4.1", license: "MIT License",
+                        url: URL(string: "https://github.com/mermaid-js/mermaid")),
+            AboutCredit(name: "DOMPurify", version: "3.4.17", license: "Apache License 2.0 / Mozilla Public License 2.0",
+                        url: URL(string: "https://github.com/cure53/DOMPurify"))
+        ],
         license: "PolyForm Noncommercial 1.0.0",
         publisher: "adcore.de",
         copyright: "© 2026 Dirk Clemens"
