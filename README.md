@@ -9,6 +9,7 @@ MarkdownEditor is a simple and user-friendly macOS app for editing (and previewi
 - Insert and manage images; local images next to the document show up in the preview (`![](image.png)` or `<img src="image.png">`)
 - Table editing support
 - Find and replace (⌘F, ⌥⌘F)
+- Reloads files that other applications have changed (can be turned off in Settings); asks first if you have unsaved changes
 - Clean and intuitive interface
 
 ## Installation

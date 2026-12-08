@@ -266,6 +266,16 @@
         }
       }
     },
+    "Files" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien"
+          }
+        }
+      }
+    },
     "Find" : {
       "localizations" : {
         "de" : {
@@ -377,6 +387,16 @@
         }
       }
     },
+    "If you have unsaved changes of your own, Markdown Editor asks which version to keep." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du selbst ungesicherte Änderungen hast, fragt Markdown Editor, welche Fassung gelten soll."
+          }
+        }
+      }
+    },
     "Image" : {
       "localizations" : {
         "de" : {
@@ -463,6 +483,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Link einfügen"
+          }
+        }
+      }
+    },
+    "Keep My Version" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Fassung behalten"
           }
         }
       }
@@ -698,6 +728,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Letzte Aktion wiederholen"
+          }
+        }
+      }
+    },
+    "Reload" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu laden"
+          }
+        }
+      }
+    },
+    "Reload files changed by other applications" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von anderen Programmen geänderte Dateien neu laden"
           }
         }
       }
@@ -981,6 +1031,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "kursiv"
+          }
+        }
+      }
+    },
+    "You have unsaved changes. If you reload the file, they are lost." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast ungesicherte Änderungen. Wenn du die Datei neu lädst, gehen sie verloren."
+          }
+        }
+      }
+    },
+    "“%@” was changed by another application." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ wurde von einem anderen Programm geändert."
           }
         }
       }

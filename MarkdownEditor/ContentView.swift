@@ -196,6 +196,7 @@ struct ContentView: View {
         }
         .background(WindowFrameSaver(windowKey: "MarkdownEditorMainWindow"))
         .background(DocumentWindowReporter())
+        .background(ExternalChangeWatcher(text: document.text))
         .focusedSceneValue(\.findController, findController)
         .onChange(of: viewMode) { ViewMode.lastUsed = viewMode }
         .sheet(isPresented: $showImagePicker) {

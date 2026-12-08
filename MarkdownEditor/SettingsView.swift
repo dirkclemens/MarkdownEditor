@@ -26,6 +26,7 @@ private struct GeneralSettingsView: View {
     @AppStorage(SettingsKey.reopenWindows) private var reopenWindows = false
     @AppStorage(SettingsKey.quitWhenLastDocumentClosed) private var quitWhenLastDocumentClosed = true
     @AppStorage(SettingsKey.startViewMode) private var startViewMode: StartViewMode = .lastUsed
+    @AppStorage(SettingsKey.reloadExternalChanges) private var reloadExternalChanges = true
 
     var body: some View {
         Form {
@@ -36,6 +37,15 @@ private struct GeneralSettingsView: View {
                 Text("Windows")
             } footer: {
                 Text("Documents that are open when you quit Markdown Editor are reopened at the next launch, each in its previous view. Closing Settings or About never quits the app.")
+                    .settingsFooter()
+            }
+
+            Section {
+                Toggle("Reload files changed by other applications", isOn: $reloadExternalChanges)
+            } header: {
+                Text("Files")
+            } footer: {
+                Text("If you have unsaved changes of your own, Markdown Editor asks which version to keep.")
                     .settingsFooter()
             }
 

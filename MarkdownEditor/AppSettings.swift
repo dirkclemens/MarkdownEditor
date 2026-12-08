@@ -22,6 +22,7 @@ enum SettingsKey {
     /// „Fenster beim Beenden einer App schließen“.
     static let reopenWindows = "NSQuitAlwaysKeepsWindows"
     static let quitWhenLastDocumentClosed = "QuitWhenLastDocumentClosed"
+    static let reloadExternalChanges = "ReloadExternalChanges"
 
     static let defaultFontSize = 16
 
@@ -53,6 +54,7 @@ enum SettingsKey {
             startViewMode: StartViewMode.lastUsed.rawValue,
             showLineNumbers: true,
             quitWhenLastDocumentClosed: true,
+            reloadExternalChanges: true,
             spellChecking: false,
             autocorrection: NSSpellChecker.isAutomaticSpellingCorrectionEnabled,
             smartQuotes: NSSpellChecker.isAutomaticQuoteSubstitutionEnabled,
