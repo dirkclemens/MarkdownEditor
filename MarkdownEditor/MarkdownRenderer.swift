@@ -20,6 +20,8 @@ struct MarkdownRenderer: NSViewRepresentable {
     var documentURL: URL? = nil
     /// Suche in der Vorschau; markiert die Treffer nach jeder Aktualisierung neu.
     var finder: PreviewFinder? = nil
+    /// Gemeinsames Scrollen mit dem Editor.
+    var scrollSync: ScrollSync? = nil
 
     func makeCoordinator() -> Coordinator {
         Coordinator()
@@ -31,6 +33,8 @@ struct MarkdownRenderer: NSViewRepresentable {
         configuration.defaultWebpagePreferences.allowsContentJavaScript = false
         // Lokale Bilder (relativ zum Dokument oder absolute Pfade) über das eigene Schema laden.
         configuration.setURLSchemeHandler(LocalFileSchemeHandler(), forURLScheme: LocalFileSchemeHandler.scheme)
+
+        scrollSync?.configure(configuration)
 
         let webView = PreviewWebView(frame: .zero, configuration: configuration)
         webView.navigationDelegate = context.coordinator
@@ -47,6 +51,11 @@ struct MarkdownRenderer: NSViewRepresentable {
         finder?.webView = webView
         coordinator.webView = webView
         coordinator.finder = finder
+        coordinator.scrollSync = scrollSync
+        scrollSync?.attach(preview: webView)
+        webView.onUserInteraction = { [weak scrollSync] in
+            scrollSync?.previewWasTouched()
+        }
         coordinator.update(markdown: markdown, theme: theme, fontSize: fontSize, documentURL: documentURL)
         return webView
     }
@@ -58,6 +67,7 @@ struct MarkdownRenderer: NSViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         weak var webView: PreviewWebView?
         weak var finder: PreviewFinder?
+        weak var scrollSync: ScrollSync?
         private var markdown: String?
         private var theme: MarkdownEditorTheme?
         private var fontSize: CGFloat = 0
@@ -105,6 +115,7 @@ struct MarkdownRenderer: NSViewRepresentable {
                         else document.getElementById('content').innerHTML = html;
                         """, arguments: ["html": self.html])
                     self.finder?.contentDidChange()
+                    self.scrollSync?.previewContentDidChange()
                     self.renderDiagrams()
                 }
             }
@@ -117,7 +128,9 @@ struct MarkdownRenderer: NSViewRepresentable {
             guard let markdown else { return }
             let start = ContinuousClock.now
             // Bildpfade bleiben unverändert; relative Pfade löst die Basis-URL der Seite auf.
-            html = MarkdownHTMLConverter().convert(markdown)
+            var converter = MarkdownHTMLConverter()
+            converter.includesSourceLines = true
+            html = converter.convert(markdown)
             conversionTime = ContinuousClock.now - start
         }
 
@@ -141,6 +154,7 @@ struct MarkdownRenderer: NSViewRepresentable {
                                         in: nil, in: .defaultClient) { [weak self] result in
                 if case .success = result {
                     self?.finder?.contentDidChange()
+                    self?.scrollSync?.previewContentDidChange()
                 }
             }
         }
@@ -192,6 +206,7 @@ struct MarkdownRenderer: NSViewRepresentable {
             // wurden dann für die falsche Darstellung (hell/dunkel) berechnet.
             refreshStyle()
             finder?.contentDidChange()
+            scrollSync?.previewContentDidChange()
         }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
@@ -346,6 +361,18 @@ final class PreviewWebView: WKWebView {
     var onAppearanceChange: (() -> Void)?
     /// Escape: gibt `true` zurück, wenn die Taste verarbeitet wurde (Suchleiste geschlossen).
     var onCancel: (() -> Bool)?
+    /// Mausrad, Klick oder Taste: Die Vorschau wird vom Nutzer bedient.
+    var onUserInteraction: (() -> Void)?
+
+    override func scrollWheel(with event: NSEvent) {
+        onUserInteraction?()
+        super.scrollWheel(with: event)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        onUserInteraction?()
+        super.mouseDown(with: event)
+    }
 
     override func viewDidChangeEffectiveAppearance() {
         super.viewDidChangeEffectiveAppearance()
@@ -354,6 +381,7 @@ final class PreviewWebView: WKWebView {
 
     override func keyDown(with event: NSEvent) {
         if event.keyCode == 53, onCancel?() == true { return }
+        onUserInteraction?()
         super.keyDown(with: event)
     }
 }

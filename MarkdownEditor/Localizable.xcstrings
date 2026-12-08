@@ -782,6 +782,16 @@
         }
       }
     },
+    "Scroll editor and preview together" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Editor und Vorschau gemeinsam scrollen"
+          }
+        }
+      }
+    },
     "Search" : {
       "localizations" : {
         "de" : {
@@ -808,6 +818,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schriftgröße wählen"
+          }
+        }
+      }
+    },
+    "Sync Scrolling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synchron scrollen"
           }
         }
       }

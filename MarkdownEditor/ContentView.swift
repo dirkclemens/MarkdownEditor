@@ -23,6 +23,9 @@ struct ContentView: View {
     @State private var editorTextView: NSTextView?
     /// Suchen und Ersetzen in Editor und Vorschau (Menü Bearbeiten › Suchen).
     @State private var findController = FindController()
+    /// Editor und Vorschau in der geteilten Ansicht gemeinsam scrollen.
+    @State private var scrollSync = ScrollSync()
+    @AppStorage(SettingsKey.syncScrolling) private var syncScrolling = true
 
     @AppStorage(SettingsKey.fontSize) private var fontSizeInt: Int = SettingsKey.defaultFontSize
     @AppStorage(SettingsKey.theme) private var selectedTheme: String = "Light"
@@ -74,6 +77,13 @@ struct ContentView: View {
                     }
                     .pickerStyle(.segmented)
                     .help("Editor, editor and preview side by side, or preview")
+
+                    if viewMode == .split {
+                        Toggle(isOn: $syncScrolling) {
+                            Label("Sync Scrolling", systemImage: "arrow.up.and.down")
+                        }
+                        .help("Scroll editor and preview together")
+                    }
                 }
                 
                 if #available(macOS 26, *) { ToolbarSpacer(.flexible) }
@@ -198,7 +208,12 @@ struct ContentView: View {
         .background(DocumentWindowReporter())
         .background(ExternalChangeWatcher(text: document.text))
         .focusedSceneValue(\.findController, findController)
-        .onChange(of: viewMode) { ViewMode.lastUsed = viewMode }
+        .onChange(of: viewMode) {
+            ViewMode.lastUsed = viewMode
+            updateScrollSync()
+        }
+        .onChange(of: syncScrolling) { updateScrollSync() }
+        .onAppear { updateScrollSync() }
         .sheet(isPresented: $showImagePicker) {
             ImagePickerSheet { emoji in
                 insertAtCursor(emoji)
@@ -225,8 +240,14 @@ struct ContentView: View {
             DispatchQueue.main.async {
                 editorTextView = textView
                 findController.editor = textView
+                scrollSync.attach(editor: textView)
+                updateScrollSync()
             }
         })
+    }
+
+    private func updateScrollSync() {
+        scrollSync.isEnabled = syncScrolling && viewMode == .split
     }
 
     private var editorOptions: EditorOptions {
@@ -242,7 +263,7 @@ struct ContentView: View {
                 Divider()
             }
             MarkdownRenderer(markdown: document.text, theme: theme, fontSize: CGFloat(fontSizeInt),
-                             documentURL: fileURL, finder: findController.preview)
+                             documentURL: fileURL, finder: findController.preview, scrollSync: scrollSync)
         }
     }
 

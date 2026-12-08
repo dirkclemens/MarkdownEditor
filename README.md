@@ -6,6 +6,7 @@ MarkdownEditor is a simple and user-friendly macOS app for editing (and previewi
 
 ## Features
 - Edit (and preview) Markdown files in real time
+- Side-by-side view scrolls editor and preview together, line by line (can be switched off in the toolbar)
 - Insert and manage images; local images next to the document show up in the preview (`![](image.png)` or `<img src="image.png">`)
 - Table editing support
 - Mermaid diagrams in the preview (fenced `mermaid` code blocks), rendered offline

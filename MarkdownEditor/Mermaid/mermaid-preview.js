@@ -62,6 +62,9 @@
       const old = previous[index];
       if (old && (old.source === code.textContent || !sources.has(old.source))) figure.drawn = old;
       const entry = cache.get(key + code.textContent);
+      // Quellzeile für das gemeinsame Scrollen mit dem Editor behalten.
+      const line = code.parentElement.dataset.line;
+      if (line !== undefined) figure.dataset.line = line;
       code.parentElement.replaceWith(figure);
       if (entry) show(figure, entry);
       else if (figure.drawn) figure.innerHTML = figure.drawn.svg;

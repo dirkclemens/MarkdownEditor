@@ -23,6 +23,7 @@ enum SettingsKey {
     static let reopenWindows = "NSQuitAlwaysKeepsWindows"
     static let quitWhenLastDocumentClosed = "QuitWhenLastDocumentClosed"
     static let reloadExternalChanges = "ReloadExternalChanges"
+    static let syncScrolling = "SyncScrolling"
 
     static let defaultFontSize = 16
 

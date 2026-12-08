@@ -125,7 +125,7 @@
 			mainGroup = 43C8D0DD2EA694BD006C5AC5;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				33D419CB865D5D9E6F87D4F4 /* XCRemoteSwiftPackageReference "MarkdownEditorKit" */,
+				33D419CB865D5D9E6F87D4F4 /* XCLocalSwiftPackageReference "../MarkdownEditorKit" */,
 				D271504E38ED534A21CF89D5 /* XCRemoteSwiftPackageReference "AboutKit" */,
 				7E1A0C4D2B9F4E0100AA0003 /* XCLocalSwiftPackageReference "../UpdateKit" */,
 			);
@@ -409,17 +409,13 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../UpdateKit;
 		};
+		33D419CB865D5D9E6F87D4F4 /* XCLocalSwiftPackageReference "../MarkdownEditorKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../MarkdownEditorKit;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		33D419CB865D5D9E6F87D4F4 /* XCRemoteSwiftPackageReference "MarkdownEditorKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/dirkclemens/MarkdownEditorKit";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
 		D271504E38ED534A21CF89D5 /* XCRemoteSwiftPackageReference "AboutKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/dirkclemens/AboutKit";
@@ -433,7 +429,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		4A90420F8CB7AD757BC03EB1 /* MarkdownEditorKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 33D419CB865D5D9E6F87D4F4 /* XCRemoteSwiftPackageReference "MarkdownEditorKit" */;
+			package = 33D419CB865D5D9E6F87D4F4 /* XCLocalSwiftPackageReference "../MarkdownEditorKit" */;
 			productName = MarkdownEditorKit;
 		};
 		C8D82C58928FA7981589208F /* AboutKit */ = {
